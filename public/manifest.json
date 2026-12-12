@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "name": "Barangay Poblacion, Bacoor City",
+  "short_name": "Poblacion",
+  "description": "Mobile-first civic portal for Barangay Poblacion, Bacoor City, Cavite with announcements, services, projects, and emergency hotlines.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0038A8",
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "./pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

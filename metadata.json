@@ -1,0 +1,6 @@
+{
+  "name": "Barangay Poblacion, Bacoor City — Pilot Website",
+  "description": "Mobile-first, bilingual (Filipino/English) pilot civic portal prototype for Barangay Poblacion, Bacoor City, Cavite with labeled sample data.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
