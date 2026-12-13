@@ -386,7 +386,8 @@ function applySheetTab(tabName, rows) {
     if (map.last_updated && map.last_updated.fil) BARANGAY_CONFIG.lastUpdated = map.last_updated;
     if (map.barangay_seal_url || map.seal_url) {
       const rawSeal = (map.barangay_seal_url && map.barangay_seal_url.fil) || (map.seal_url && map.seal_url.fil) || "";
-      BARANGAY_CONFIG.sealUrl = toDriveThumbnailUrl(rawSeal) || safeUrl(rawSeal, "");
+      const resolvedSeal = toDriveThumbnailUrl(rawSeal) || safeUrl(rawSeal, "");
+      if (resolvedSeal && resolvedSeal !== "#") BARANGAY_CONFIG.sealUrl = resolvedSeal;
     }
     if (map.official_banner || map.alert_banner) {
       BARANGAY_CONFIG.officialBanner = map.official_banner || map.alert_banner;
@@ -905,7 +906,7 @@ async function fetchCsvFromUrl(url, timeoutMs) {
   }
 }
 
-const SHEET_CACHE_KEY = "brgy_poblacion_sheet_cache_v5";
+const SHEET_CACHE_KEY = "brgy_poblacion_sheet_cache_v6";
 
 function hasConfiguredSheetUrls() {
   return Object.values(SHEET_URLS).some((raw) => normalizeSheetUrl(raw) !== "");
@@ -916,7 +917,7 @@ function loadCachedSheetData() {
     const raw = localStorage.getItem(SHEET_CACHE_KEY);
     if (!raw) return false;
     const parsed = JSON.parse(raw);
-    if (!parsed || parsed.v !== 5 || !parsed.sections || typeof parsed.sections !== "object") {
+    if (!parsed || parsed.v !== 6 || !parsed.sections || typeof parsed.sections !== "object") {
       return false;
     }
     const s = parsed.sections;
@@ -938,7 +939,7 @@ function loadCachedSheetData() {
     if (typeof s.region === "string" && s.region) {
       BARANGAY_CONFIG.region = s.region;
     }
-    if (typeof s.sealUrl === "string") {
+    if (typeof s.sealUrl === "string" && s.sealUrl.trim()) {
       BARANGAY_CONFIG.sealUrl = s.sealUrl;
     }
     if (typeof s.reportApiUrl === "string") {
@@ -1062,7 +1063,7 @@ function loadCachedSheetData() {
 function saveCachedSheetData() {
   try {
     const snapshot = {
-      v: 5,
+      v: 6,
       savedAt: Date.now(),
       liveTabs: state.liveTabs,
       sections: {

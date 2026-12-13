@@ -2735,11 +2735,23 @@ function renderAboutView() {
           ${renderFallbackBadge("Officials")}
         </div>
 
-        ${state.isInitialLoading ? renderSkeletonCards(6, "grid-3") : `
-        <div class="grid-3">
-          ${BARANGAY_CONFIG.officials.map((off) => `
-            <article class="card official-card">
-              <div class="official-avatar" ${off.photoUrl ? "" : 'aria-label="Official portrait"'}>
+        ${state.isInitialLoading ? renderSkeletonCards(6, "grid-3") : (() => {
+          const allOffs = BARANGAY_CONFIG.officials || [];
+          const getInitials = (rawName) => {
+            const cleaned = String(rawName || "").replace(/\b(Hon|Kgd|Kagawad|Kap|Sec|Treas|Sk|Mr|Ms|Mrs|Dr|Engr|Atty)\.?\b/gi, "").trim();
+            const parts = cleaned.split(/\s+/).filter((p) => p.length > 1 || /^[A-Z]$/i.test(p));
+            if (parts.length === 0) return "BP";
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+          };
+          const isCaptain = (off) => /punong barangay|captain/i.test(`${bi(off.position)} ${off.position && off.position.en || ""} ${off.position && off.position.fil || ""}`);
+          const leadOff = allOffs.find(isCaptain) || null;
+          const councilOffs = leadOff ? allOffs.filter((o) => o !== leadOff) : allOffs;
+          const renderOfficialCard = (off, featured) => {
+            const initials = getInitials(off.name);
+            return `
+            <article class="card official-card ${featured ? "is-captain" : ""}">
+              <div class="official-avatar" aria-label="${escapeHtml(off.name)}">
                 ${off.photoUrl ? `
                   <img
                     src="${escapeHtml(off.photoUrl)}"
@@ -2749,22 +2761,26 @@ function renderAboutView() {
                     class="official-photo-img"
                     data-fallback-img="true"
                   />
-                  <span class="official-avatar-fallback" style="display:none;" aria-label="Official portrait">${ICONS.avatar}</span>
-                ` : ICONS.avatar}
+                  <span class="official-avatar-fallback" style="display:none;" aria-hidden="true">${escapeHtml(initials)}</span>
+                ` : `<span aria-hidden="true">${escapeHtml(initials)}</span>`}
               </div>
-              <div style="min-width:0;">
+              <div style="min-width:0;flex:1;">
                 <div class="official-role">${escapeHtml(bi(off.position))}</div>
                 <h3 class="official-name">${escapeHtml(off.name)}</h3>
-                <p class="official-committee">${escapeHtml(bi(off.committee))}</p>
+                ${bi(off.committee) ? `<p class="official-committee">${escapeHtml(bi(off.committee))}</p>` : ""}
                 <div class="official-meta tabular-nums">
-                  <div><strong>${t("officeLocLabel")}</strong> ${escapeHtml(bi(off.location))}</div>
+                  ${bi(off.location) ? `<div><strong>${t("officeLocLabel")}</strong> ${escapeHtml(bi(off.location))}</div>` : ""}
                   ${off.officePhone ? `<div><strong>${t("officePhoneLabel")}</strong> ${escapeHtml(off.officePhone)}</div>` : ""}
                 </div>
               </div>
             </article>
-          `).join("")}
-        </div>
-        `}
+            `;
+          };
+          return `
+            ${leadOff ? `<div class="official-lead-wrap">${renderOfficialCard(leadOff, true)}</div>` : ""}
+            ${councilOffs.length > 0 ? `<div class="grid-3">${councilOffs.map((off) => renderOfficialCard(off, false)).join("")}</div>` : ""}
+          `;
+        })()}
       </section>
 
       <!-- Barangay Profile, History, Vision & Mission -->

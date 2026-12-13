@@ -60,7 +60,7 @@ const BARANGAY_CONFIG = {
   barangayName: "Barangay Poblacion",
   cityProvince: "Bacoor City, Cavite",
   region: "CALABARZON, Philippines",
-  sealUrl: "",
+  sealUrl: "./assets/seal.png",
   reportApiUrl: REPORT_API_URL,
   officialBanner: {
     fil: "",
