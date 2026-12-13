@@ -1,6 +1,6 @@
-# Barangay Poblacion, Bacoor City — Official Website
+# Barangay Poblacion, City of Bacoor — Official Website
 
-Mobile-first, bilingual (**Filipino / English**), offline-ready static civic portal for **Barangay Poblacion, Bacoor City, Cavite**. Built with pure HTML, CSS, and vanilla JavaScript — zero external runtime dependencies and zero build tools required.
+Mobile-first, bilingual (**Filipino / English**), offline-ready static civic portal for **Barangay Poblacion, City of Bacoor, Cavite**. Built with pure HTML, CSS, and vanilla JavaScript — zero external runtime dependencies and zero build tools required.
 
 ## Project Structure
 

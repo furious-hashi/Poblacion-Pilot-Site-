@@ -1,5 +1,5 @@
 /* =========================================================================
-   Barangay Poblacion, Bacoor City — Configuration & Fallback Data
+   Barangay Poblacion, City of Bacoor — Configuration & Fallback Data
    Edit SHEET_URLS, REPORT_API_URL, ALLOWED_POSTER_HASHES, or fallback data
    here without touching the rest of the application.
    ========================================================================= */
@@ -58,7 +58,7 @@ const ALLOWED_POSTERS = [];
    ========================================================================= */
 const BARANGAY_CONFIG = {
   barangayName: "Barangay Poblacion",
-  cityProvince: "Bacoor City, Cavite",
+  cityProvince: "City of Bacoor, Cavite",
   region: "CALABARZON, Philippines",
   sealUrl: "./assets/seal.png",
   reportApiUrl: REPORT_API_URL,
@@ -97,8 +97,8 @@ const BARANGAY_CONFIG = {
   /* --- Barangay Hall Contact & Office Hours (set verified hotline, email & address via Settings tab or here) --- */
   hall: {
     address: {
-      fil: "Barangay Poblacion, Bacoor City, Cavite",
-      en: "Barangay Poblacion, Bacoor City, Cavite"
+      fil: "Barangay Poblacion, City of Bacoor, Cavite",
+      en: "Barangay Poblacion, City of Bacoor, Cavite"
     },
     hotlineDisplay: "",
     hotlineTel: "",
@@ -417,7 +417,7 @@ const BARANGAY_CONFIG = {
     {
       id: "fac-daycare",
       name: { fil: "Barangay Daycare Center (Halimbawa)", en: "Barangay Daycare Center (Sample)" },
-      address: { fil: "Barangay Poblacion, Bacoor City, Cavite", en: "Barangay Poblacion, Bacoor City, Cavite" },
+      address: { fil: "Barangay Poblacion, City of Bacoor, Cavite", en: "Barangay Poblacion, City of Bacoor, Cavite" },
       hotlineDisplay: "",
       hotlineTel: "",
       hours: { fil: "Lunes–Biyernes, 7:30 AM – 4:00 PM (Halimbawa)", en: "Monday–Friday, 7:30 AM – 4:00 PM (Sample)" },
@@ -427,7 +427,7 @@ const BARANGAY_CONFIG = {
     {
       id: "fac-health",
       name: { fil: "Barangay Health Center (Halimbawa)", en: "Barangay Health Center (Sample)" },
-      address: { fil: "Barangay Poblacion, Bacoor City, Cavite", en: "Barangay Poblacion, Bacoor City, Cavite" },
+      address: { fil: "Barangay Poblacion, City of Bacoor, Cavite", en: "Barangay Poblacion, City of Bacoor, Cavite" },
       hotlineDisplay: "",
       hotlineTel: "",
       hours: { fil: "Lunes–Biyernes, 8:00 AM – 5:00 PM (Halimbawa)", en: "Monday–Friday, 8:00 AM – 5:00 PM (Sample)" },
@@ -437,7 +437,7 @@ const BARANGAY_CONFIG = {
     {
       id: "fac-hall",
       name: { fil: "Barangay Poblacion Hall", en: "Barangay Poblacion Hall" },
-      address: { fil: "Barangay Poblacion, Bacoor City, Cavite", en: "Barangay Poblacion, Bacoor City, Cavite" },
+      address: { fil: "Barangay Poblacion, City of Bacoor, Cavite", en: "Barangay Poblacion, City of Bacoor, Cavite" },
       hotlineDisplay: "",
       hotlineTel: "",
       hours: { fil: "Lunes–Biyernes, 8:00 AM – 5:00 PM", en: "Monday–Friday, 8:00 AM – 5:00 PM" },
@@ -447,7 +447,7 @@ const BARANGAY_CONFIG = {
     {
       id: "fac-court",
       name: { fil: "Barangay Covered Court (Halimbawa)", en: "Barangay Covered Court (Sample)" },
-      address: { fil: "Barangay Poblacion, Bacoor City, Cavite", en: "Barangay Poblacion, Bacoor City, Cavite" },
+      address: { fil: "Barangay Poblacion, City of Bacoor, Cavite", en: "Barangay Poblacion, City of Bacoor, Cavite" },
       hotlineDisplay: "",
       hotlineTel: "",
       hours: { fil: "Araw-araw, 6:00 AM – 9:00 PM (May reservation schedule — Halimbawa)", en: "Daily, 6:00 AM – 9:00 PM (By reservation schedule — Sample)" },
@@ -457,7 +457,7 @@ const BARANGAY_CONFIG = {
     {
       id: "fac-evac",
       name: { fil: "Barangay Evacuation Center (Halimbawa)", en: "Barangay Evacuation Center (Sample)" },
-      address: { fil: "Barangay Poblacion, Bacoor City, Cavite", en: "Barangay Poblacion, Bacoor City, Cavite" },
+      address: { fil: "Barangay Poblacion, City of Bacoor, Cavite", en: "Barangay Poblacion, City of Bacoor, Cavite" },
       hotlineDisplay: "",
       hotlineTel: "",
       hours: { fil: "Bukas 24/7 tuwing may sakuna o bagyo (Halimbawa)", en: "Open 24/7 during typhoons and emergencies (Sample)" },
@@ -702,7 +702,7 @@ const BARANGAY_CONFIG = {
       },
       description: {
         fil: "Intake form para sa pagkuha ng barangay endorsement papuntang OSCA o PDAO ng Lungsod ng Bacoor.",
-        en: "Intake form for barangay endorsement to Bacoor City OSCA or PDAO."
+        en: "Intake form for barangay endorsement to City of Bacoor OSCA or PDAO."
       },
       fileUrl: "#download-placeholder",
       isLive: false
@@ -721,10 +721,10 @@ const BARANGAY_CONFIG = {
     },
     history: {
       fil: "Ang Barangay Poblacion ang isa sa mga makasaysayang sentro ng Lungsod ng Bacoor, Cavite. Kilala ito sa masiglang komunidad, malapit na ugnayan ng mga purok, at aktibong pakikiisa ng mga residente sa mga programang pambarangay.",
-      en: "Barangay Poblacion is one of the historic town-center communities of Bacoor City, Cavite—known for its vibrant neighborhoods, strong bayanihan spirit across its puroks, and active civic participation."
+      en: "Barangay Poblacion is one of the historic town-center communities of the City of Bacoor, Cavite—known for its vibrant neighborhoods, strong bayanihan spirit across its puroks, and active civic participation."
     },
     facts: {
-      cityDistrict: { fil: "Bacoor City", en: "Bacoor City" },
+      cityDistrict: { fil: "City of Bacoor", en: "City of Bacoor" },
       zipCode: "4102",
       purokCount: { fil: "", en: "" },
       fiesta: { fil: "", en: "" }

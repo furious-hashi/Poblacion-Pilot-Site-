@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Barangay Poblacion, Bacoor City",
+  "name": "Barangay Poblacion, City of Bacoor",
   "short_name": "Poblacion",
-  "description": "Mobile-first civic portal for Barangay Poblacion, Bacoor City, Cavite with announcements, services, projects, and emergency hotlines.",
+  "description": "Mobile-first civic portal for Barangay Poblacion, City of Bacoor, Cavite with announcements, services, projects, and emergency hotlines.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

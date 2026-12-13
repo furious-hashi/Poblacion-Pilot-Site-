@@ -61,7 +61,7 @@ const UI_TEXT = {
     typeOfficial: "Opisyal",
     typeHotline: "Hotline",
     typeEvacuation: "Evacuation",
-    heroEyebrow: "Opisyal na Portal ng Barangay · Bacoor City, Cavite",
+    heroEyebrow: "Opisyal na Portal ng Barangay · City of Bacoor, Cavite",
     heroWelcome: "Maligayang pagdating sa opisyal na digital portal ng Barangay Poblacion. Dito mo mabilis na makikita ang mga anunsyo, serbisyo, proyekto, transparency reports, at 24/7 emergency hotlines ng ating komunidad.",
     heroHoursLabel: "Oras ng Opisina:",
     heroAddrLabel: "Lokasyon:",
@@ -225,7 +225,7 @@ const UI_TEXT = {
     modalEmergencySub: "Tumawag sa 911 o sa opisyal na linya ng Barangay Poblacion Hall sa ibaba.",
     modalOpenFullEmergency: "Buksan ang Buong Pahina ng Emergency",
     closeLabel: "Isara",
-    footerAboutTitle: "Barangay Poblacion, Bacoor City",
+    footerAboutTitle: "Barangay Poblacion, City of Bacoor",
     footerLinksTitle: "Mabilisang Link",
     footerContactTitle: "Makipag-ugnayan",
     footerLastUpdated: "Huling na-update:",
@@ -337,7 +337,7 @@ const UI_TEXT = {
     privacyLinkLabel: "Data Privacy (RA 10173) at FOI / ARTA",
     privacyReadLink: "Basahin ang Data Privacy Notice",
     privacyModalTitle: "Data Privacy Notice (RA 10173), FOI at ARTA",
-    privacyModalIntro: "Pinangangalagaan ng Barangay Poblacion, Bacoor City ang privacy ng lahat ng residente alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173).",
+    privacyModalIntro: "Pinangangalagaan ng Barangay Poblacion, City of Bacoor ang privacy ng lahat ng residente alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173).",
     privacySections: [
       {
         heading: "1. Anong Impormasyon ang Kinokolekta",
@@ -364,7 +364,7 @@ const UI_TEXT = {
   },
   en: {
     skipToMain: "Skip to main content",
-    pilotBanner: "<strong>Official Website of Barangay Poblacion</strong> &middot; Bacoor City, Cavite",
+    pilotBanner: "<strong>Official Website of Barangay Poblacion</strong> &middot; City of Bacoor, Cavite",
     offlineBannerMsg: "No internet connection – showing saved info",
     backOnlineToast: "Back online – refreshing latest info...",
     offlineNote: "Offline fallback",
@@ -421,7 +421,7 @@ const UI_TEXT = {
     typeOfficial: "Official",
     typeHotline: "Hotline",
     typeEvacuation: "Evacuation",
-    heroEyebrow: "Official Barangay Portal · Bacoor City, Cavite",
+    heroEyebrow: "Official Barangay Portal · City of Bacoor, Cavite",
     heroWelcome: "Welcome to the official digital portal of Barangay Poblacion. Quickly access community announcements, certificate requirements, ongoing projects, transparency reports, and 24/7 emergency hotlines.",
     heroHoursLabel: "Office Hours:",
     heroAddrLabel: "Address:",
@@ -585,11 +585,11 @@ const UI_TEXT = {
     modalEmergencySub: "Dial 911 for emergencies or call the Barangay Poblacion Hall desk below.",
     modalOpenFullEmergency: "Open Full Emergency Page",
     closeLabel: "Close",
-    footerAboutTitle: "Barangay Poblacion, Bacoor City",
+    footerAboutTitle: "Barangay Poblacion, City of Bacoor",
     footerLinksTitle: "Quick Links",
     footerContactTitle: "Contact Us",
     footerLastUpdated: "Last updated:",
-    footerPilotDisclaimer: "Official Public Information Portal — Barangay Poblacion, Bacoor City, Cavite. Published in compliance with the Data Privacy Act of 2012 (RA 10173) and the Barangay Full Disclosure Policy.",
+    footerPilotDisclaimer: "Official Public Information Portal — Barangay Poblacion, City of Bacoor, Cavite. Published in compliance with the Data Privacy Act of 2012 (RA 10173) and the Barangay Full Disclosure Policy.",
     /* Live Hall Status, Alert Bar, BFDP, Ordinances, Profile, Garbage, Puroks, Lupon, Ticket Tracker & Privacy/FOI */
     hallOpenNow: (closeStr) => `Open Now · Until ${closeStr} (PHT)`,
     hallClosedNow: (nextStr) => `Closed Now · ${nextStr} (24/7 Tanod on duty)`,
@@ -697,7 +697,7 @@ const UI_TEXT = {
     privacyLinkLabel: "Data Privacy (RA 10173) & FOI / ARTA",
     privacyReadLink: "Read Data Privacy Notice",
     privacyModalTitle: "Data Privacy Notice (RA 10173), FOI & ARTA",
-    privacyModalIntro: "Barangay Poblacion, Bacoor City protects resident privacy in compliance with the Data Privacy Act of 2012 (Republic Act No. 10173).",
+    privacyModalIntro: "Barangay Poblacion, City of Bacoor protects resident privacy in compliance with the Data Privacy Act of 2012 (Republic Act No. 10173).",
     privacySections: [
       {
         heading: "1. What Information We Collect",

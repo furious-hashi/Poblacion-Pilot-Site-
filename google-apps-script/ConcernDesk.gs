@@ -1,5 +1,5 @@
 /**
- * Barangay Poblacion, Bacoor City — Concern Desk & Ticket Tracker Backend
+ * Barangay Poblacion, City of Bacoor — Concern Desk & Ticket Tracker Backend
  * Deploy as a Google Apps Script Web App (Execute as: Me | Who has access: Anyone)
  *
  * Setup:

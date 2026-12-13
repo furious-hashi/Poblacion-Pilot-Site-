@@ -2,7 +2,7 @@
   "name": "barangay-poblacion-bacoor-portal",
   "private": true,
   "version": "1.0.0",
-  "description": "Official bilingual (Filipino/English) static civic portal for Barangay Poblacion, Bacoor City, Cavite.",
+  "description": "Official bilingual (Filipino/English) static civic portal for Barangay Poblacion, City of Bacoor, Cavite.",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",

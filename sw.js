@@ -1,5 +1,5 @@
 /* ============================================================================
-   Barangay Poblacion, Bacoor City — Offline Service Worker (sw.js)
+   Barangay Poblacion, City of Bacoor — Offline Service Worker (sw.js)
    Upload alongside index.html, manifest.json, and icon files to Cloudflare.
 
    CACHE VERSIONING & AUTO-UPDATE:
@@ -9,7 +9,7 @@
    - Bump CACHE_VERSION (e.g. "v3" -> "v4") whenever you also replace icons,
      manifest.json, or sw.js so older caches are automatically deleted.
    ============================================================================ */
-const CACHE_VERSION = "v9";
+const CACHE_VERSION = "v10";
 const APP_CACHE = `brgy-poblacion-app-${CACHE_VERSION}`;
 const DATA_CACHE = `brgy-poblacion-data-${CACHE_VERSION}`;
 

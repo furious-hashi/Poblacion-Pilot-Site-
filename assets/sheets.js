@@ -906,7 +906,7 @@ async function fetchCsvFromUrl(url, timeoutMs) {
   }
 }
 
-const SHEET_CACHE_KEY = "brgy_poblacion_sheet_cache_v6";
+const SHEET_CACHE_KEY = "brgy_poblacion_sheet_cache_v7";
 
 function hasConfiguredSheetUrls() {
   return Object.values(SHEET_URLS).some((raw) => normalizeSheetUrl(raw) !== "");
@@ -917,7 +917,7 @@ function loadCachedSheetData() {
     const raw = localStorage.getItem(SHEET_CACHE_KEY);
     if (!raw) return false;
     const parsed = JSON.parse(raw);
-    if (!parsed || parsed.v !== 6 || !parsed.sections || typeof parsed.sections !== "object") {
+    if (!parsed || parsed.v !== 7 || !parsed.sections || typeof parsed.sections !== "object") {
       return false;
     }
     const s = parsed.sections;
@@ -1063,7 +1063,7 @@ function loadCachedSheetData() {
 function saveCachedSheetData() {
   try {
     const snapshot = {
-      v: 6,
+      v: 7,
       savedAt: Date.now(),
       liveTabs: state.liveTabs,
       sections: {
