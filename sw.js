@@ -9,13 +9,18 @@
    - Bump CACHE_VERSION (e.g. "v3" -> "v4") whenever you also replace icons,
      manifest.json, or sw.js so older caches are automatically deleted.
    ============================================================================ */
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v8";
 const APP_CACHE = `brgy-poblacion-app-${CACHE_VERSION}`;
 const DATA_CACHE = `brgy-poblacion-data-${CACHE_VERSION}`;
 
 const APP_SHELL_FILES = [
   "./",
   "./index.html",
+  "./assets/styles.css",
+  "./assets/config.js",
+  "./assets/i18n.js",
+  "./assets/sheets.js",
+  "./assets/app.js",
   "./manifest.json",
   "./icon.svg",
   "./favicon-32x32.png",
@@ -65,7 +70,7 @@ self.addEventListener("message", (event) => {
   }
 });
 
-/* Fetch handler: always fresh index.html online, seamless offline fallback */
+/* Fetch handler: always fresh HTML/CSS/JS online, seamless offline fallback */
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -75,6 +80,10 @@ self.addEventListener("fetch", (event) => {
   const isHtmlDocument =
     req.mode === "navigate" ||
     (isSameOrigin && (url.pathname === "/" || url.pathname.endsWith("/index.html")));
+  const isCoreAsset =
+    isSameOrigin &&
+    url.pathname.includes("/assets/") &&
+    (url.pathname.endsWith(".css") || url.pathname.endsWith(".js"));
 
   /* 1. HTML / Page navigations: Network-First (no-cache) so newly uploaded
         index.html files appear right away, with cached fallback when offline */
@@ -99,6 +108,23 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  /* 1b. Modular CSS/JS assets: Network-First (no-cache) so HTML and assets stay
+         in sync immediately after a deploy, with offline cache fallback */
+  if (isCoreAsset) {
+    event.respondWith(
+      fetch(new Request(req.url, { cache: "no-cache" }))
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(APP_CACHE).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
   /* 2. Published Google Sheets CSV: network-first with offline cache fallback */
   if (url.hostname === "docs.google.com" && url.pathname.includes("/spreadsheets/")) {
     event.respondWith(
@@ -115,7 +141,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  /* 3. Same-origin static assets (manifest, icons, og-image): stale-while-revalidate */
+  /* 3. Same-origin static icons/manifest/og-image: stale-while-revalidate */
   if (isSameOrigin) {
     event.respondWith(
       caches.match(req).then((cached) => {
